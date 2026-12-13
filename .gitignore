@@ -1,0 +1,30 @@
+# Dependências, cache e saída do build
+node_modules/
+.astro/
+.cache/
+dist/
+.vercel/
+*.log
+
+# Configurações locais e credenciais
+.env*
+.aws/
+*.pem
+*.key
+
+# Ferramentas e ambientes locais
+.idea/
+.eslintcache
+
+# Testes e cobertura
+coverage/
+playwright-report/
+test-results/
+
+# Arquivos temporários
+*.tmp
+*.swp
+
+# Arquivos locais do sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,34 @@
+# Segurança e privacidade
+
+## Superfície atual
+
+A página é estática. O navegador recebe apenas HTML, CSS e um SVG local. Não há autenticação, formulário, telemetria da aplicação, banco de dados ou necessidade de `.env`. Os principais pontos de revisão são a cadeia de build, o conteúdo público e os arquivos enviados à hospedagem.
+
+- Considere públicos todos os arquivos em `public/` e tudo o que o build escreve em `dist/`. Revise também imagens, metadados de PDFs e links. Não publique informações internas, dados de terceiros ou credenciais.
+- Não copie segredos do projeto anterior. Nunca registre valores de `.env` em logs, exemplos ou commits. O `.gitignore` cobre os arquivos de ambiente. Só crie uma amostra com nomes e valores fictícios quando houver necessidade.
+- Mantenha a interpolação escapada do Astro. O ESLint rejeita `set:html` em arquivos Astro. Não use `eval`, HTML externo sem sanitização ou scripts de terceiros sem avaliação. Valide protocolos e destinos ao introduzir links dinâmicos.
+- Mantenha a comunicação inicial por links diretos. Antes de qualquer coleta de dados, avaliar finalidade, minimização, retenção e privacidade, inclusive os impactos da LGPD.
+
+## Dependências
+
+1. Conferir origem, manutenção, versão estável, requisitos do Node.js, dependências pares, changelog, scripts de instalação e avisos de segurança. Justificar novas dependências e obter aprovação antes de instalar pacotes de produção.
+2. Usar npm e revisar `package.json` e `package-lock.json` juntos. Gerar o lockfile pelo npm e mantê-lo no controle de versão. Para uma instalação limpa, usar [`npm ci`](https://docs.npmjs.com/cli/v11/commands/npm-ci/) com `--ignore-scripts` enquanto os pacotes permitirem.
+3. Conferir `npm ls --all` e [`npm audit`](https://docs.npmjs.com/cli/v11/commands/npm-audit/) incluindo dependências de desenvolvimento. Investigar origem, alcance e atualização compatível de cada alerta. Consultar também os avisos do [Node.js](https://nodejs.org/en/blog/vulnerability) e do [Astro](https://github.com/withastro/astro/security/advisories). A auditoria cobre riscos conhecidos e não certifica o site.
+4. Registrar decisões e revalidar build, página, lint e formatação. Não executar `npm audit fix --force` nem fazer atualizações em massa.
+
+### Exceção temporária do SVGO
+
+Na Etapa 01, o Astro 7.5.1 resolveu SVGO 4.1.0, que depende de `css-what` 7 diretamente e via `css-select` 6. Os quatro apontamentos moderados na árvore tinham origem em três avisos sobre [delimitadores CSS](https://github.com/advisories/GHSA-4x64-245j-54h4), [análise](https://github.com/advisories/GHSA-2xp8-p559-r942) e [serialização de seletores](https://github.com/advisories/GHSA-9j36-46c5-8qff). O site atual não recebe seletores ou SVGs de visitantes.
+
+O [`override` do npm](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#overrides) em [package.json](../package.json) restringe a correção `css-what@8.1.0` à subárvore de `svgo@4.1.0`. Ela sai da faixa `^7` declarada pelos consumidores. A [versão 8 usa apenas ESM](https://github.com/fb55/css-what/releases/tag/v8.0.0). O teste local cobriu otimização do ícone, estilo embutido, seleção composta e rejeição de seletor inválido. O build sozinho não exercita isso, pois o ícone em `public/` é copiado.
+
+A cada atualização de Astro ou SVGO, verificar `npm ls svgo css-select css-what`. Remover a exceção quando a árvore resolver uma versão corrigida por conta própria. Regenerar o lockfile pelo npm e repetir auditoria, instalação limpa e validação de SVG com estilos e seletores.
+
+O Astro estável também fixa `get-tsconfig@5.0.0-beta.7` internamente. O lockfile inclui versões beta opcionais de `@emnapi/core` e `@emnapi/runtime` para WebAssembly. Não há versões de pré-lançamento nas dependências diretas. Acompanhar os pacotes de origem antes de substituir dependências internas.
+
+## Revisão antes da publicação
+
+- Inspecionar o diff e os arquivos novos, verificar segredos localmente sem exibir valores e revisar o resultado em `dist/`. Usar só dados fictícios nas demonstrações.
+- Na etapa de CI, planejar Dependabot, permissões mínimas para workflows, revisão das ações utilizadas e isolamento dos segredos de contribuições externas.
+- Em prévia autorizada, verificar HTTPS e [cabeçalhos de segurança](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html). Definir CSP conforme os recursos reais, incluindo [`frame-ancestors`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors). Testar `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy` sem interromper CSS, fontes, imagens ou navegação.
+- Essas políticas e a hospedagem ainda não foram configuradas. Não fazer testes invasivos em produção ou em serviços externos. Confirmar autorização antes de publicar.
