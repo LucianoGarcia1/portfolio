@@ -9,6 +9,17 @@ A página é estática. O navegador recebe apenas HTML, CSS e um SVG local. Não
 - Mantenha a interpolação escapada do Astro. O ESLint rejeita `set:html` em arquivos Astro. Não use `eval`, HTML externo sem sanitização ou scripts de terceiros sem avaliação. Valide protocolos e destinos ao introduzir links dinâmicos.
 - Mantenha a comunicação inicial por links diretos. Antes de qualquer coleta de dados, avaliar finalidade, minimização, retenção e privacidade, inclusive os impactos da LGPD.
 
+## Proteção de branches
+
+O ruleset `portfolio-main-develop` está ativo no GitHub e protege `main` e `develop`.
+
+- Pull Request obrigatório para integrar mudanças, com zero aprovações exigidas.
+- Todas as conversas de revisão precisam estar resolvidas antes do merge.
+- Force push e exclusão das branches bloqueados.
+- Nenhum bypass configurado.
+
+GitHub Actions, Dependabot e verificações obrigatórias de CI estão planejados para a Etapa 03.
+
 ## Dependências
 
 1. Conferir origem, manutenção, versão estável, requisitos do Node.js, dependências pares, changelog, scripts de instalação e avisos de segurança. Justificar novas dependências e obter aprovação antes de instalar pacotes de produção.
@@ -29,6 +40,6 @@ O Astro estável também fixa `get-tsconfig@5.0.0-beta.7` internamente. O lockfi
 ## Revisão antes da publicação
 
 - Inspecionar o diff e os arquivos novos, verificar segredos localmente sem exibir valores e revisar o resultado em `dist/`. Usar só dados fictícios nas demonstrações.
-- Na etapa de CI, planejar Dependabot, permissões mínimas para workflows, revisão das ações utilizadas e isolamento dos segredos de contribuições externas.
+- Ao implementar CI, limitar as permissões dos workflows, revisar as ações utilizadas e isolar os segredos de contribuições externas.
 - Em prévia autorizada, verificar HTTPS e [cabeçalhos de segurança](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html). Definir CSP conforme os recursos reais, incluindo [`frame-ancestors`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors). Testar `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy` sem interromper CSS, fontes, imagens ou navegação.
 - Essas políticas e a hospedagem ainda não foram configuradas. Não fazer testes invasivos em produção ou em serviços externos. Confirmar autorização antes de publicar.

@@ -2,7 +2,7 @@
 
 Portfólio profissional de Luciano Garcia, reunindo experiências em suporte de TI, sistemas, integrações, APIs e desenvolvimento web, além de estudos em automação de processos e inteligência artificial.
 
-As etapas **01 e 01.1** foram concluídas e aprovadas. A **Etapa 02** está em andamento com o versionamento inicial e o GitFlow local. A rota `/` exibe o nome e um aviso de desenvolvimento em português. As entregas futuras estão no [roteiro de entregas](docs/ROADMAP.md).
+A rota `/` exibe o nome e um aviso de desenvolvimento em português. O GitFlow local e a conexão com o GitHub estão concluídos. O progresso da governança e as próximas entregas estão no [roteiro de entregas](docs/ROADMAP.md).
 
 ## Como executar
 
@@ -62,9 +62,25 @@ Ainda não há script `test`. Playwright está previsto para fluxos de navegaç�
 
 ### Fluxo Git
 
-`main` recebe versões estáveis e `develop` integra o trabalho aprovado. Crie `feature/*`, `bugfix/*` e `release/*` a partir de `develop`. Para correções urgentes em produção, crie `hotfix/*` a partir de `main`. Siga Conventional Commits com descrição em português, como `chore: inicializa a fundação do portfólio com Astro e Tailwind CSS`.
+O remoto `origin` está conectado via HTTPS. `main` é a branch padrão no GitHub. [Repositório oficial](https://github.com/LucianoGarcia1/portfolio)
 
-O repositório remoto foi criado manualmente no GitHub e ainda aguarda conexão com o repositório local. A conexão está prevista na Etapa 02.2. As proteções e configurações ficam para a Etapa 02.3. [Repositório no GitHub](https://github.com/LucianoGarcia1/portfolio)
+| Branch      | Base      | Responsabilidade                            |
+| ----------- | --------- | ------------------------------------------- |
+| `main`      | —         | Manter as versões estáveis.                 |
+| `develop`   | —         | Integrar as entregas para a próxima versão. |
+| `feature/*` | `develop` | Desenvolver funcionalidades e melhorias.    |
+| `bugfix/*`  | `develop` | Corrigir problemas em desenvolvimento.      |
+| `release/*` | `develop` | Preparar e estabilizar uma versão.          |
+| `hotfix/*`  | `main`    | Corrigir problemas urgentes em produção.    |
+
+Toda mudança em `main` ou `develop` passa por Pull Request (PR). Confira a branch de destino, descreva o escopo, registre as verificações executadas e resolva as conversas de revisão antes de integrar. [Proteções de branches](docs/SECURITY.md#proteção-de-branches)
+
+Use Conventional Commits com descrição em português e escopo opcional, como `docs(git): documenta a governança do repositório`.
+
+#### Estratégia de merge
+
+- **Features e bugfixes curtos destinados a `develop`.** Use **Squash and merge** para consolidar o PR em um único commit. Ajuste a mensagem final ao padrão Conventional Commits em português.
+- **Releases e hotfixes destinados a `main`.** Use **Create a merge commit** no PR. Em seguida, integre `main` em `develop` por outro PR com merge commit. Assim, os commits da entrega e a ancestralidade entre as branches de longa duração ficam preservados.
 
 ### Publicação futura
 
