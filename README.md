@@ -2,7 +2,7 @@
 
 Portfólio profissional de Luciano Garcia, reunindo experiências em suporte de TI, sistemas, integrações, APIs e desenvolvimento web, além de estudos em automação de processos e inteligência artificial.
 
-A rota `/` exibe o nome e um aviso de desenvolvimento em português. O GitFlow local e a conexão com o GitHub estão concluídos. O progresso da governança e as próximas entregas estão no [roteiro de entregas](docs/ROADMAP.md).
+A rota `/` exibe o nome e um aviso de desenvolvimento em português. A governança Git (02.3) foi aprovada. A integração contínua (03.1) está em revisão local. Consulte o [roteiro de entregas](docs/ROADMAP.md).
 
 ## Como executar
 
@@ -59,6 +59,22 @@ Consulte as [decisões de arquitetura](docs/ARCHITECTURE.md) e as [diretrizes de
 4. Após o build, execute `npm run preview`. Desative JavaScript e confira o título, o nome, o aviso e o ícone em `/`. A 320 px, a página deve caber sem rolagem horizontal. A partir de 640 px, o título deve aumentar. Confira também a leitura com zoom de 200%.
 
 Ainda não há script `test`. Playwright está previsto para fluxos de navegação e acessibilidade. Vitest entra quando houver lógica de aplicação relevante.
+
+### Integração contínua
+
+O [workflow CI](.github/workflows/ci.yml) verifica PRs destinados a `develop` ou `main` e pushes nessas branches. O job `CI / Qualidade, build e auditoria` usa Ubuntu 24.04 e a versão do Node.js indicada em `.nvmrc`. A execução no GitHub ainda precisa ser validada. O check ainda não é obrigatório.
+
+Para reproduzir as etapas na raiz, use o Node.js de referência. A instalação recria `node_modules/`. No Windows PowerShell, substitua `npm` por `npm.cmd` se a política de execução bloquear `npm.ps1`.
+
+```bash
+npm ci --ignore-scripts
+npm run lint
+npm run format:check
+npm run build
+npm audit --include=dev --audit-level=low
+```
+
+Em caso de falha, abra a execução em **Actions → CI**, identifique a primeira etapa com erro e repita o comando no mesmo commit. Para erros de instalação, confira a versão do Node.js, a conexão com o registro e a consistência entre manifesto e lockfile. Para erros de formatação no Windows, confira LF com `git ls-files --eol`. Para alertas, siga a [política de auditoria](docs/SECURITY.md#integração-contínua).
 
 ### Fluxo Git
 

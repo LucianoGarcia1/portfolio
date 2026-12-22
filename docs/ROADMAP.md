@@ -1,6 +1,6 @@
 # Roteiro de entregas
 
-As etapas **01** (fundação e arquitetura) e **01.1** (revisão técnica e refinamento da fundação) foram **concluídas e aprovadas**. A documentação de encerramento da **Etapa 02** está em revisão. As etapas **03 a 18** estão planejadas. Cada entrega exige escopo autorizado, validação, revisão do diff e aceite antes da próxima.
+As etapas **01**, **01.1** e **02** foram **concluídas e aprovadas**. A Etapa **03** está em andamento. As etapas **04 a 18** estão planejadas. Cada entrega exige escopo autorizado, validação, revisão do diff e aceite antes da próxima.
 
 | Etapa | Entrega                  | Critério de conclusão                                                                                                               |
 | ----- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
@@ -27,7 +27,14 @@ As etapas **01** (fundação e arquitetura) e **01.1** (revisão técnica e refi
 
 - **02.1 — Versionamento inicial e GitFlow local.** Concluída e aprovada. O commit inicial em `main` serviu de base para `develop`.
 - **02.2 — Conexão com o GitHub.** Concluída e aprovada. `main` e `develop` estão publicadas com seus upstreams em `origin`. `main` é a branch padrão do GitHub.
-- **02.3 — Proteções e configurações do repositório.** As [proteções de `main` e `develop`](SECURITY.md#proteção-de-branches) estão ativas. A documentação do fluxo de integração aguarda revisão.
+- **02.3 — Governança Git e proteção das branches.** Concluída e aprovada. As [proteções de `main` e `develop`](SECURITY.md#proteção-de-branches) estão ativas. O PR #1 foi integrado a `develop`.
+
+## Atividades da Etapa 03
+
+- **03.1 — GitHub Actions e integração contínua.** Em revisão local. Validar o [workflow CI](../.github/workflows/ci.yml) no GitHub e conferir os resultados do job antes do aceite.
+- **03.2 — Dependabot e gestão de dependências.** Planejada.
+- **03.3 — Verificação de segredos e segurança do código.** Planejada.
+- **03.4 — Checks obrigatórios e validação das proteções.** Planejada. Confirmar o nome do check em execuções reais antes de alterar o ruleset.
 
 ## Metas a medir
 
