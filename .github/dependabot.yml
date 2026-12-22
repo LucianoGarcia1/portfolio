@@ -1,0 +1,36 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: 'chore(deps)'
+    versioning-strategy: increase
+    groups:
+      tailwind:
+        patterns: ['tailwindcss', '@tailwindcss/vite']
+        update-types: ['minor', 'patch']
+      eslint:
+        patterns: ['eslint', '@eslint/js', 'eslint-plugin-astro']
+        update-types: ['minor', 'patch']
+      prettier:
+        patterns: ['prettier', 'prettier-plugin-astro']
+        update-types: ['minor', 'patch']
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: 'ci(deps)'

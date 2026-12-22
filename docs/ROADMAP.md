@@ -31,8 +31,8 @@ As etapas **01**, **01.1** e **02** foram **concluídas e aprovadas**. A Etapa *
 
 ## Atividades da Etapa 03
 
-- **03.1 — GitHub Actions e integração contínua.** Em revisão local. Validar o [workflow CI](../.github/workflows/ci.yml) no GitHub e conferir os resultados do job antes do aceite.
-- **03.2 — Dependabot e gestão de dependências.** Planejada.
+- **03.1 — GitHub Actions e integração contínua.** Concluída e aprovada. A CI passou no [PR #2](https://github.com/LucianoGarcia1/portfolio/pull/2) e no push em `develop` após o squash merge (`b011f33`).
+- **03.2 — Dependabot e gestão de dependências.** Em revisão local. A promoção da configuração à branch padrão e a validação no GitHub estão pendentes.
 - **03.3 — Verificação de segredos e segurança do código.** Planejada.
 - **03.4 — Checks obrigatórios e validação das proteções.** Planejada. Confirmar o nome do check em execuções reais antes de alterar o ruleset.
 

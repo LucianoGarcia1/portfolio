@@ -2,7 +2,7 @@
 
 Portfólio profissional de Luciano Garcia, reunindo experiências em suporte de TI, sistemas, integrações, APIs e desenvolvimento web, além de estudos em automação de processos e inteligência artificial.
 
-A rota `/` exibe o nome e um aviso de desenvolvimento em português. A governança Git (02.3) foi aprovada. A integração contínua (03.1) está em revisão local. Consulte o [roteiro de entregas](docs/ROADMAP.md).
+A rota `/` exibe o nome e um aviso de desenvolvimento em português. A integração contínua (03.1) foi aprovada. A configuração do Dependabot (03.2) está em revisão local. Consulte o [roteiro de entregas](docs/ROADMAP.md).
 
 ## Como executar
 
@@ -62,7 +62,7 @@ Ainda não há script `test`. Playwright está previsto para fluxos de navegaç�
 
 ### Integração contínua
 
-O [workflow CI](.github/workflows/ci.yml) verifica PRs destinados a `develop` ou `main` e pushes nessas branches. O job `CI / Qualidade, build e auditoria` usa Ubuntu 24.04 e a versão do Node.js indicada em `.nvmrc`. A execução no GitHub ainda precisa ser validada. O check ainda não é obrigatório.
+O [workflow CI](.github/workflows/ci.yml) verifica PRs destinados a `develop` ou `main` e pushes nessas branches. O job `CI / Qualidade, build e auditoria` usa Ubuntu 24.04 e a versão do Node.js indicada em `.nvmrc`. A CI passou no [PR #2](https://github.com/LucianoGarcia1/portfolio/pull/2) e no push em `develop` após a integração. A configuração do check obrigatório está prevista para a Etapa 03.4.
 
 Para reproduzir as etapas na raiz, use o Node.js de referência. A instalação recria `node_modules/`. No Windows PowerShell, substitua `npm` por `npm.cmd` se a política de execução bloquear `npm.ps1`.
 
