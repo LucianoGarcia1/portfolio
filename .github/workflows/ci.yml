@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: CI / Qualidade, build e auditoria
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Obter o código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Preparar o Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Instalar dependências pelo lockfile
+        run: npm ci --ignore-scripts
+
+      - name: Analisar o código com ESLint
+        run: npm run lint
+
+      - name: Conferir a formatação com Prettier
+        run: npm run format:check
+
+      - name: Gerar o site estático com Astro
+        run: npm run build
+
+      - name: Auditar dependências de produção e desenvolvimento
+        run: npm audit --include=dev --audit-level=low

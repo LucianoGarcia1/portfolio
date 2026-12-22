@@ -18,7 +18,15 @@ O ruleset `portfolio-main-develop` está ativo no GitHub e protege `main` e `dev
 - Force push e exclusão das branches bloqueados.
 - Nenhum bypass configurado.
 
-GitHub Actions, Dependabot e verificações obrigatórias de CI estão planejados para a Etapa 03.
+O [workflow CI](../.github/workflows/ci.yml) está em revisão local na Etapa 03.1. A validação no GitHub está pendente. O ruleset permanece sem checks obrigatórios de CI até a avaliação da Etapa 03.4.
+
+## Integração contínua
+
+- O evento `pull_request` permite verificar contribuições de forks sem segredos personalizados. O GitHub pode exigir aprovação para executar contribuições externas. Revise mudanças no workflow e nos scripts antes de aprovar. O job solicita apenas `contents: read` e o checkout usa `persist-credentials: false`.
+- Uma nova execução do mesmo PR cancela a anterior. O grupo distingue workflow, evento e número do PR. Cada push tem seu próprio grupo pelo ID da execução. Não há filtros de caminhos.
+- Fixe as Actions oficiais por SHA completo e anote a versão em comentário. Ao atualizar, confira a release, o commit da tag no repositório oficial, os requisitos do runner e os avisos de segurança.
+- Um job de até 10 minutos compartilha uma instalação limpa entre as [etapas de validação](../README.md#integração-contínua). O cache automático do npm está desativado. Os scripts de instalação ficam desativados, mas os comandos de validação executam código do projeto. A primeira falha interrompe as etapas seguintes.
+- A auditoria inclui as ferramentas de desenvolvimento porque elas geram o site. Qualquer vulnerabilidade de severidade baixa ou superior reprova o job. Se o registro falhar, confirme a disponibilidade e repita a execução. Para um alerta, rastreie a dependência com `npm explain <pacote>`, avalie o aviso e proponha a correção separadamente.
 
 ## Dependências
 
@@ -40,6 +48,6 @@ O Astro estável também fixa `get-tsconfig@5.0.0-beta.7` internamente. O lockfi
 ## Revisão antes da publicação
 
 - Inspecionar o diff e os arquivos novos, verificar segredos localmente sem exibir valores e revisar o resultado em `dist/`. Usar só dados fictícios nas demonstrações.
-- Ao implementar CI, limitar as permissões dos workflows, revisar as ações utilizadas e isolar os segredos de contribuições externas.
+- Revisar as permissões e os SHAs das Actions e conferir os resultados da CI para o commit a publicar.
 - Em prévia autorizada, verificar HTTPS e [cabeçalhos de segurança](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html). Definir CSP conforme os recursos reais, incluindo [`frame-ancestors`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors). Testar `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy` sem interromper CSS, fontes, imagens ou navegação.
 - Essas políticas e a hospedagem ainda não foram configuradas. Não fazer testes invasivos em produção ou em serviços externos. Confirmar autorização antes de publicar.
