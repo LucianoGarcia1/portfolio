@@ -18,7 +18,7 @@ O ruleset `portfolio-main-develop` está ativo no GitHub e protege `main` e `dev
 - Force push e exclusão das branches bloqueados.
 - Nenhum bypass configurado.
 
-O [workflow CI](../.github/workflows/ci.yml) está em revisão local na Etapa 03.1. A validação no GitHub está pendente. O ruleset permanece sem checks obrigatórios de CI até a avaliação da Etapa 03.4.
+O [workflow CI](../.github/workflows/ci.yml) foi validado no [PR #2](https://github.com/LucianoGarcia1/portfolio/pull/2) e no push resultante em `develop`. A avaliação dos checks obrigatórios está prevista para a Etapa 03.4.
 
 ## Integração contínua
 
@@ -35,13 +35,29 @@ O [workflow CI](../.github/workflows/ci.yml) está em revisão local na Etapa 03
 3. Conferir `npm ls --all` e [`npm audit`](https://docs.npmjs.com/cli/v11/commands/npm-audit/) incluindo dependências de desenvolvimento. Investigar origem, alcance e atualização compatível de cada alerta. Consultar também os avisos do [Node.js](https://nodejs.org/en/blog/vulnerability) e do [Astro](https://github.com/withastro/astro/security/advisories). A auditoria cobre riscos conhecidos e não certifica o site.
 4. Registrar decisões e revalidar build, página, lint e formatação. Não executar `npm audit fix --force` nem fazer atualizações em massa.
 
+### Dependabot
+
+A [configuração](../.github/dependabot.yml) está em revisão local. O GitHub precisa encontrá-la na branch padrão `main` para iniciar os version updates. Os três recursos têm finalidades distintas.
+
+| Recurso          | Finalidade                                                                                      |
+| ---------------- | ----------------------------------------------------------------------------------------------- |
+| Alerts           | Sinalizar vulnerabilidades conhecidas identificadas no grafo de dependências da branch padrão.  |
+| Security updates | Propor PRs de correção para a branch padrão quando o recurso estiver habilitado.                |
+| Version updates  | Propor PRs de atualização de rotina para `develop`, conforme o agendamento de cada ecossistema. |
+
+As atualizações de versão de npm e GitHub Actions estão agendadas para segunda-feira às 09:00 no fuso `America/Sao_Paulo`, com até três e dois PRs simultâneos, respectivamente. Os limites, o agendamento e os grupos dessas entradas se aplicam às atualizações de versão em `develop`. Os alerts e as atualizações de segurança dependem das configurações de segurança do GitHub.
+
+No npm, agrupar minor e patch de Tailwind, ESLint e Prettier com seus respectivos plugins. O Astro tem PR próprio, pois seus plugins diretos no projeto integram as ferramentas de lint e formatação. Atualizações major ficam fora dos grupos. Revisar changelog, breaking changes, peer dependencies, compatibilidade com Node.js e o lockfile. Preservar versões exatas no manifesto e exigir revisão humana e CI aprovada antes do merge. Nas Actions, conferir o SHA completo, o comentário da release oficial e a compatibilidade com o runner. O Dependabot pode atualizar o SHA e o comentário de versão juntos.
+
+Após aprovação, integrar a configuração primeiro em `develop` por PR e promovê-la a `main` pelo fluxo de release. A partir daí, conferir no GitHub os registros de atualização dos dois ecossistemas e o destino dos primeiros PRs de versão. Avaliar separadamente as configurações de alerts e security updates. Para PRs de segurança integrados em `main`, levar a correção de volta a `develop` por PR conforme o fluxo de hotfix.
+
 ### Exceção temporária do SVGO
 
 Na Etapa 01, o Astro 7.5.1 resolveu SVGO 4.1.0, que depende de `css-what` 7 diretamente e via `css-select` 6. Os quatro apontamentos moderados na árvore tinham origem em três avisos sobre [delimitadores CSS](https://github.com/advisories/GHSA-4x64-245j-54h4), [análise](https://github.com/advisories/GHSA-2xp8-p559-r942) e [serialização de seletores](https://github.com/advisories/GHSA-9j36-46c5-8qff). O site atual não recebe seletores ou SVGs de visitantes.
 
 O [`override` do npm](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#overrides) em [package.json](../package.json) restringe a correção `css-what@8.1.0` à subárvore de `svgo@4.1.0`. Ela sai da faixa `^7` declarada pelos consumidores. A [versão 8 usa apenas ESM](https://github.com/fb55/css-what/releases/tag/v8.0.0). O teste local cobriu otimização do ícone, estilo embutido, seleção composta e rejeição de seletor inválido. O build sozinho não exercita isso, pois o ícone em `public/` é copiado.
 
-A cada atualização de Astro ou SVGO, verificar `npm ls svgo css-select css-what`. Remover a exceção quando a árvore resolver uma versão corrigida por conta própria. Regenerar o lockfile pelo npm e repetir auditoria, instalação limpa e validação de SVG com estilos e seletores.
+A cada atualização de Astro ou SVGO, verificar `npm ls svgo css-select css-what` e se o seletor `svgo@4.1.0` do override ainda se aplica. Remover a exceção quando a árvore resolver uma versão corrigida por conta própria. Regenerar o lockfile pelo npm e repetir auditoria, instalação limpa e validação de SVG com estilos e seletores.
 
 O Astro estável também fixa `get-tsconfig@5.0.0-beta.7` internamente. O lockfile inclui versões beta opcionais de `@emnapi/core` e `@emnapi/runtime` para WebAssembly. Não há versões de pré-lançamento nas dependências diretas. Acompanhar os pacotes de origem antes de substituir dependências internas.
 
