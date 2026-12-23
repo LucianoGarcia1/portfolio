@@ -1,12 +1,12 @@
 # Roteiro de entregas
 
-As etapas **01** (fundação e arquitetura) e **01.1** (revisão técnica e refinamento da fundação) foram **concluídas e aprovadas**. A **Etapa 02** está **em andamento**. As etapas **03 a 18** estão planejadas. Cada entrega exige escopo autorizado, validação, revisão do diff e aceite antes da próxima.
+As etapas **01**, **01.1** e **02** foram **concluídas e aprovadas**. A Etapa **03** está em andamento. As etapas **04 a 18** estão planejadas. Cada entrega exige escopo autorizado, validação, revisão do diff e aceite antes da próxima.
 
 | Etapa | Entrega                  | Critério de conclusão                                                                                                               |
 | ----- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
 | 01    | Fundação e arquitetura   | Git local em `main`, instalação por lockfile, página mínima, Tailwind, lint, formatação, build, auditoria e documentação revisados. |
-| 02    | GitFlow e GitHub         | Estabelecer o GitFlow local, conectar o repositório remoto autorizado e configurar as proteções e regras de revisão acordadas.      |
-| 03    | Segurança e CI           | Validar permissões mínimas, Dependabot e verificações automatizadas de qualidade, segredos e dependências.                          |
+| 02    | GitFlow e GitHub         | Estabelecer o GitFlow local, conectar o remoto, aplicar as proteções e documentar o fluxo de integração.                            |
+| 03    | Segurança e CI           | Configurar GitHub Actions, Dependabot e verificações obrigatórias de qualidade, segredos e dependências, com permissões mínimas.    |
 | 04    | Design System            | Aprovar tokens, fontes locais, contraste, estados interativos e foco.                                                               |
 | 05    | Protótipo                | Validar composição, leitura e hierarquia em telas pequenas e grandes com Luciano.                                                   |
 | 06    | Header e navegação       | Testar menu responsivo, atalho de conteúdo, seção ativa, foco, teclado e acesso ao contato.                                         |
@@ -25,9 +25,17 @@ As etapas **01** (fundação e arquitetura) e **01.1** (revisão técnica e refi
 
 ## Atividades da Etapa 02
 
-- **02.1 — Versionamento inicial e GitFlow local.** Revisão dos arquivos, primeiro commit em `main` e criação de `develop` a partir desse commit.
-- **02.2 — Conexão com o GitHub.** O repositório remoto foi criado manualmente e ainda aguarda conexão com o projeto local.
-- **02.3 — Proteções e configurações do repositório.** Revisar as opções disponíveis e aplicar as proteções e regras aprovadas.
+- **02.1 — Versionamento inicial e GitFlow local.** Concluída e aprovada. O commit inicial em `main` serviu de base para `develop`.
+- **02.2 — Conexão com o GitHub.** Concluída e aprovada. `main` e `develop` estão publicadas com seus upstreams em `origin`. `main` é a branch padrão do GitHub.
+- **02.3 — Governança Git e proteção das branches.** Concluída e aprovada. As [proteções de `main` e `develop`](SECURITY.md#proteção-de-branches) estão ativas. O PR #1 foi integrado a `develop`.
+
+## Atividades da Etapa 03
+
+- **03.1 — GitHub Actions e integração contínua.** Concluída e aprovada. A CI passou no [PR #2](https://github.com/LucianoGarcia1/portfolio/pull/2) e no push em `develop` após o squash merge (`b011f33`).
+- **03.2 — Dependabot e gestão de dependências.** Concluída e aprovada. A configuração foi integrada por squash pelo [PR #3](https://github.com/LucianoGarcia1/portfolio/pull/3) e a CI passou no PR e em `develop`. Os version updates aguardam a promoção a `main`.
+- **03.3 — Verificação de segredos e segurança do código.** Em revisão no [PR #4](https://github.com/LucianoGarcia1/portfolio/pull/4). O job Gitleaks passou no GitHub. O CodeQL usa o Default setup.
+- **03.3.1 — Correção da cadeia do SVGO.** Em revisão local. A auditoria falhou na primeira execução do PR #4. A [correção temporária](SECURITY.md#exceção-temporária-do-svgo) aguarda nova execução da CI no GitHub.
+- **03.4 — Checks obrigatórios e validação das proteções.** Planejada. Confirmar o nome do check em execuções reais antes de alterar o ruleset.
 
 ## Metas a medir
 

@@ -9,7 +9,7 @@ Atue como líder técnico, arquiteto, engenheiro de software, revisor e mentor. 
 ## Procedimento em cada sessão
 
 1. Leia este arquivo e eventuais instruções mais específicas. Consulte [README.md](README.md), [roteiro](docs/ROADMAP.md) e os documentos da área afetada.
-2. Confirme a raiz, a branch e o estado do trabalho com `git rev-parse --show-toplevel`, `git branch --show-current` e `git status --short --branch`. Preserve alterações alheias. Pare a operação conflitante se houver risco de sobrescrita.
+2. Confirme a raiz, a branch, o estado do trabalho e o upstream com `git rev-parse --show-toplevel`, `git status --short --branch` e `git branch -vv`. Antes de criar uma branch de trabalho, confirme que a base está limpa e sincronizada. Preserve alterações alheias e pare a operação conflitante se houver risco de sobrescrita.
 3. Leia o código relacionado, `package.json`, lockfile e configurações antes de propor mudanças. Confira as versões instaladas e os scripts reais. Se o pedido for de análise, não edite arquivos.
 4. Delimite o escopo autorizado. Para trabalho em vários arquivos ou mudanças estruturais, apresente um plano breve com decisões, dependências e riscos. Pergunte apenas se faltar uma decisão necessária.
 5. Implemente a etapa solicitada em alterações pequenas. Preserve decisões aprovadas, funcionalidades existentes e arquivos fora do escopo. Não avance de etapa sem revisão e autorização.
@@ -56,10 +56,10 @@ Proteja dados internos e pessoais. Demonstrações devem usar exclusivamente dad
 
 ## Git e publicação
 
-- Adote GitFlow proporcional. `main` é estável, `develop` integra entregas aprovadas, `feature/*` e `bugfix/*` isolam alterações, `release/*` prepara versões e `hotfix/*` corrige produção. Só crie `develop` após o primeiro commit e quando autorizado.
+- Siga o [fluxo Git](README.md#fluxo-git) e as [proteções de branches](docs/SECURITY.md#proteção-de-branches). Toda integração em `main` ou `develop` passa por PR. Ao preparar uma proposta de PR, indique a origem, a base, o escopo e as verificações executadas. Confira o método de merge previsto para a entrega.
 - Sugira Conventional Commits com descrição em português e escopo opcional. Use `feat`, `fix`, `refactor`, `style`, `docs`, `test`, `chore`, `perf`, `ci` ou `build` conforme a mudança.
-- Não faça `git add`, commit, troca ou criação de branch, pull, merge, rebase, reset, push, abertura de PR, criação de remoto ou deploy sem pedido explícito. Não use force push nem altere o histórico compartilhado. Preserve a identidade global do Git.
-- GitHub Actions, Dependabot e Vercel são escolhas planejadas. Não conecte serviços, publique prévias ou promova produção por iniciativa própria.
+- Não faça `git add`, commit, troca ou criação de branch, pull, merge, rebase, reset, push, abertura de PR, criação de remoto ou deploy sem pedido explícito. Alterações nas proteções ou nas configurações do GitHub também exigem autorização explícita. Não use force push nem altere o histórico compartilhado. Preserve a identidade global do Git.
+- Consulte o [roteiro](docs/ROADMAP.md) antes de propor mudanças de CI ou hospedagem. Não conecte serviços, publique prévias ou promova produção por iniciativa própria.
 
 ## Verificação e conclusão
 

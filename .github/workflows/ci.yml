@@ -1,0 +1,132 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: CI / Qualidade, build e auditoria
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Obter o código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Preparar o Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Instalar dependências pelo lockfile
+        run: npm ci --ignore-scripts
+
+      - name: Analisar o código com ESLint
+        run: npm run lint
+
+      - name: Conferir a formatação com Prettier
+        run: npm run format:check
+
+      - name: Gerar o site estático com Astro
+        run: npm run build
+
+      - name: Auditar dependências de produção e desenvolvimento
+        run: npm audit --include=dev --audit-level=low
+
+  secrets:
+    name: CI / Verificação de segredos
+    if: github.event_name != 'push' || !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Obter o histórico Git
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verificar e extrair a CLI oficial do Gitleaks
+        shell: bash
+        run: |
+          version=8.30.1
+          checksum=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+          archive="gitleaks_${version}_linux_x64.tar.gz"
+          tool_dir="$(mktemp -d)"
+          cd "$tool_dir"
+          curl --fail --silent --show-error --location --retry 2 \
+            --proto '=https' --proto-redir '=https' \
+            --output "$archive" "https://github.com/gitleaks/gitleaks/releases/download/v${version}/$archive"
+          printf '%s  %s\n' "$checksum" "$archive" | sha256sum --check
+          tar -xzf "$archive" gitleaks
+          printf 'GITLEAKS_DIR=%s\n' "$tool_dir" >> "$GITHUB_ENV"
+
+      - name: Verificar os commits com Gitleaks
+        shell: bash
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.after }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          zero_sha=0000000000000000000000000000000000000000
+          if [[ ! "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] ||
+            ! git cat-file -e "${HEAD_SHA}^{commit}" 2>/dev/null; then
+            echo "::error::O commit final do evento está indisponível."
+            exit 1
+          fi
+
+          revision="$HEAD_SHA"
+          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" != "$zero_sha" ]] &&
+            git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            revision="$BASE_SHA..$HEAD_SHA"
+          elif [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            echo "::error::A base do Pull Request está indisponível."
+            exit 1
+          else
+            echo "::notice::Base do push indisponível ou primeiro push. Verificando o histórico alcançável."
+          fi
+
+          # Use apenas as regras embutidas e os objetos Git, fora da árvore do PR.
+          printf '[extend]\nuseDefault = true\n' > "$GITLEAKS_DIR/default.toml"
+          # O Gitleaks pode registrar erros sem retornar um código de falha.
+          status=0
+          diagnostics_bytes=$(
+            "$GITLEAKS_DIR/gitleaks" git \
+              --config "$GITLEAKS_DIR/default.toml" \
+              --gitleaks-ignore-path "$GITLEAKS_DIR" --ignore-gitleaks-allow \
+              --log-level error --no-banner --no-color --redact=100 --exit-code 42 \
+              --log-opts="--full-history --diff-merges=first-parent --no-textconv $revision" \
+              "$GITHUB_WORKSPACE/.git" 2>&1 | wc -c 2>/dev/null
+            pipeline_status=("${PIPESTATUS[@]}")
+            if (( pipeline_status[1] != 0 )); then
+              printf 'capture-error\n'
+            fi
+            exit "${pipeline_status[0]}"
+          ) || status=$?
+
+          if [[ ! "$diagnostics_bytes" =~ ^[[:space:]]*[0-9]+[[:space:]]*$ ]]; then
+            echo "::error::Não foi possível processar a saída do Gitleaks."
+            exit 125
+          fi
+
+          if [[ "$status" == 0 && ! "$diagnostics_bytes" =~ ^[[:space:]]*0[[:space:]]*$ ]]; then
+            echo "::error::Gitleaks emitiu um diagnóstico de erro sem retornar falha."
+            exit 1
+          fi
+
+          case "$status" in
+            0) echo "Verificação de segredos concluída sem achados." ;;
+            42) echo "::error::Gitleaks detectou possíveis segredos. Investigue em ambiente privado." ;;
+            *) echo "::error::A verificação do Gitleaks falhou com código $status." ;;
+          esac
+          exit "$status"

@@ -2,7 +2,7 @@
 
 Portfólio profissional de Luciano Garcia, reunindo experiências em suporte de TI, sistemas, integrações, APIs e desenvolvimento web, além de estudos em automação de processos e inteligência artificial.
 
-As etapas **01 e 01.1** foram concluídas e aprovadas. A **Etapa 02** está em andamento com o versionamento inicial e o GitFlow local. A rota `/` exibe o nome e um aviso de desenvolvimento em português. As entregas futuras estão no [roteiro de entregas](docs/ROADMAP.md).
+A rota `/` exibe o nome e um aviso de desenvolvimento em português. A configuração do Dependabot (03.2) foi integrada pelo PR #3. A verificação de segredos na CI (03.3) está em revisão local. Consulte o [roteiro de entregas](docs/ROADMAP.md).
 
 ## Como executar
 
@@ -60,11 +60,45 @@ Consulte as [decisões de arquitetura](docs/ARCHITECTURE.md) e as [diretrizes de
 
 Ainda não há script `test`. Playwright está previsto para fluxos de navegação e acessibilidade. Vitest entra quando houver lógica de aplicação relevante.
 
+### Integração contínua
+
+O [workflow CI](.github/workflows/ci.yml) verifica PRs destinados a `develop` ou `main` e pushes nessas branches. O job `CI / Qualidade, build e auditoria` usa Ubuntu 24.04 e a versão do Node.js indicada em `.nvmrc`. A CI passou no [PR #2](https://github.com/LucianoGarcia1/portfolio/pull/2) e no push em `develop` após a integração. A configuração do check obrigatório está prevista para a Etapa 03.4.
+
+Para reproduzir as etapas na raiz, use o Node.js de referência. A instalação recria `node_modules/`. No Windows PowerShell, substitua `npm` por `npm.cmd` se a política de execução bloquear `npm.ps1`.
+
+```bash
+npm ci --ignore-scripts
+npm run lint
+npm run format:check
+npm run build
+npm audit --include=dev --audit-level=low
+```
+
+Em caso de falha, abra a execução em **Actions → CI**, identifique a primeira etapa com erro e repita o comando no mesmo commit. Para erros de instalação, confira a versão do Node.js, a conexão com o registro e a consistência entre manifesto e lockfile. Para erros de formatação no Windows, confira LF com `git ls-files --eol`. Para alertas, siga a [política de auditoria](docs/SECURITY.md#integração-contínua).
+
+A Etapa 03.3 adiciona o job paralelo `CI / Verificação de segredos`, que examina os commits do evento com Gitleaks. Consulte o procedimento para investigar uma falha com segurança. [Verificação de segredos e segurança do código](docs/SECURITY.md#verificação-de-segredos-e-segurança-do-código)
+
 ### Fluxo Git
 
-`main` recebe versões estáveis e `develop` integra o trabalho aprovado. Crie `feature/*`, `bugfix/*` e `release/*` a partir de `develop`. Para correções urgentes em produção, crie `hotfix/*` a partir de `main`. Siga Conventional Commits com descrição em português, como `chore: inicializa a fundação do portfólio com Astro e Tailwind CSS`.
+O remoto `origin` está conectado via HTTPS. `main` é a branch padrão no GitHub. [Repositório oficial](https://github.com/LucianoGarcia1/portfolio)
 
-O repositório remoto foi criado manualmente no GitHub e ainda aguarda conexão com o repositório local. A conexão está prevista na Etapa 02.2. As proteções e configurações ficam para a Etapa 02.3. [Repositório no GitHub](https://github.com/LucianoGarcia1/portfolio)
+| Branch      | Base      | Responsabilidade                            |
+| ----------- | --------- | ------------------------------------------- |
+| `main`      | —         | Manter as versões estáveis.                 |
+| `develop`   | —         | Integrar as entregas para a próxima versão. |
+| `feature/*` | `develop` | Desenvolver funcionalidades e melhorias.    |
+| `bugfix/*`  | `develop` | Corrigir problemas em desenvolvimento.      |
+| `release/*` | `develop` | Preparar e estabilizar uma versão.          |
+| `hotfix/*`  | `main`    | Corrigir problemas urgentes em produção.    |
+
+Toda mudança em `main` ou `develop` passa por Pull Request (PR). Confira a branch de destino, descreva o escopo, registre as verificações executadas e resolva as conversas de revisão antes de integrar. [Proteções de branches](docs/SECURITY.md#proteção-de-branches)
+
+Use Conventional Commits com descrição em português e escopo opcional, como `docs(git): documenta a governança do repositório`.
+
+#### Estratégia de merge
+
+- **Features e bugfixes curtos destinados a `develop`.** Use **Squash and merge** para consolidar o PR em um único commit. Ajuste a mensagem final ao padrão Conventional Commits em português.
+- **Releases e hotfixes destinados a `main`.** Use **Create a merge commit** no PR. Em seguida, integre `main` em `develop` por outro PR com merge commit. Assim, os commits da entrega e a ancestralidade entre as branches de longa duração ficam preservados.
 
 ### Publicação futura
 
