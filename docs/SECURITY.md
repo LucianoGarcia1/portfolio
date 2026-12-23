@@ -79,11 +79,15 @@ Promover a configuração de `develop` a `main` pelo fluxo de release. A partir 
 
 Na Etapa 01, o Astro 7.5.1 resolveu SVGO 4.1.0, que depende de `css-what` 7 diretamente e via `css-select` 6. Os quatro apontamentos moderados na árvore tinham origem em três avisos sobre [delimitadores CSS](https://github.com/advisories/GHSA-4x64-245j-54h4), [análise](https://github.com/advisories/GHSA-2xp8-p559-r942) e [serialização de seletores](https://github.com/advisories/GHSA-9j36-46c5-8qff). O site atual não recebe seletores ou SVGs de visitantes.
 
-O [`override` do npm](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#overrides) em [package.json](../package.json) restringe a correção `css-what@8.1.0` à subárvore de `svgo@4.1.0`. Ela sai da faixa `^7` declarada pelos consumidores. A [versão 8 usa apenas ESM](https://github.com/fb55/css-what/releases/tag/v8.0.0). O teste local cobriu otimização do ícone, estilo embutido, seleção composta e rejeição de seletor inválido. O build sozinho não exercita isso, pois o ícone em `public/` é copiado.
+Na Etapa 03.3.1, a [auditoria do PR #4](https://github.com/LucianoGarcia1/portfolio/actions/runs/51322416905) apontou quatro pacotes na mesma cadeia. Os seis avisos sobre `domutils@3.2.2` envolvem consumo excessivo de recursos e estouro da pilha. As correções chegaram em [domutils 4.1.0](https://github.com/fb55/domutils/releases/tag/v4.1.0). O risco para este site está concentrado nas ferramentas de build e no processamento de entradas externas.
 
-A cada atualização de Astro ou SVGO, verificar `npm ls svgo css-select css-what` e se o seletor `svgo@4.1.0` do override ainda se aplica. Remover a exceção quando a árvore resolver uma versão corrigida por conta própria. Regenerar o lockfile pelo npm e repetir auditoria, instalação limpa e validação de SVG com estilos e seletores.
+O [manifesto](../package.json) restringe os [overrides do npm](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#overrides) a `svgo@4.1.0`. O SVGO declara `css-select@^6` e `css-what@^7`. A exceção usa `css-select@7.0.0` e mantém `css-what@8.1.0`. O primeiro aceita `domutils@^4.0.2`, e o lockfile resolve `4.1.2`. A faixa também permite versões vulneráveis, portanto confira a resolução efetiva ao regenerar o lockfile.
 
-O Astro estável também fixa `get-tsconfig@5.0.0-beta.7` internamente. O lockfile inclui versões beta opcionais de `@emnapi/core` e `@emnapi/runtime` para WebAssembly. Não há versões de pré-lançamento nas dependências diretas. Acompanhar os pacotes de origem antes de substituir dependências internas.
+O [css-select 7](https://github.com/fb55/css-select/releases/tag/v7.0.0) usa ESM, exige Node.js 20.19.0 ou posterior e remove exports obsoletos. O teste com o adaptador do SVGO confirmou `is`, `selectOne` e `selectAll`. A pseudoclasse `:enabled` passou a corresponder apenas a controles de formulário. Um `<rect>` deixou de corresponder nos testes. Revise esse seletor ao importar SVGs.
+
+A cada atualização de Astro ou SVGO, confira `npm ls astro svgo css-select css-what domutils` e `npm explain domutils`. Reavalie cada override e remova-o quando a árvore oficial resolver versões corrigidas e compatíveis por conta própria. Regenere o lockfile pelo npm, faça uma instalação limpa e repita a auditoria estrita e os testes de seletores, estilos e otimização. Exercite o SVGO diretamente, pois o build copia o ícone em `public/`.
+
+O Astro 7.5.1 também fixa `get-tsconfig@5.0.0-beta.7` internamente. O lockfile inclui versões beta opcionais de `@emnapi/core` e `@emnapi/runtime` para WebAssembly. Não há versões de pré-lançamento nas dependências diretas. Acompanhar os pacotes de origem antes de substituir dependências internas.
 
 ## Revisão antes da publicação
 
