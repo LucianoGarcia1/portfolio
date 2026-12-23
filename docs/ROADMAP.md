@@ -32,8 +32,9 @@ As etapas **01**, **01.1** e **02** foram **concluídas e aprovadas**. A Etapa *
 ## Atividades da Etapa 03
 
 - **03.1 — GitHub Actions e integração contínua.** Concluída e aprovada. A CI passou no [PR #2](https://github.com/LucianoGarcia1/portfolio/pull/2) e no push em `develop` após o squash merge (`b011f33`).
-- **03.2 — Dependabot e gestão de dependências.** Em revisão local. A promoção da configuração à branch padrão e a validação no GitHub estão pendentes.
-- **03.3 — Verificação de segredos e segurança do código.** Planejada.
+- **03.2 — Dependabot e gestão de dependências.** Concluída e aprovada. A configuração foi integrada por squash pelo [PR #3](https://github.com/LucianoGarcia1/portfolio/pull/3) e a CI passou no PR e em `develop`. Os version updates aguardam a promoção a `main`.
+- **03.3 — Verificação de segredos e segurança do código.** Em revisão no [PR #4](https://github.com/LucianoGarcia1/portfolio/pull/4). O job Gitleaks passou no GitHub. O CodeQL usa o Default setup.
+- **03.3.1 — Correção da cadeia do SVGO.** Em revisão local. A auditoria falhou na primeira execução do PR #4. A [correção temporária](SECURITY.md#exceção-temporária-do-svgo) aguarda nova execução da CI no GitHub.
 - **03.4 — Checks obrigatórios e validação das proteções.** Planejada. Confirmar o nome do check em execuções reais antes de alterar o ruleset.
 
 ## Metas a medir
