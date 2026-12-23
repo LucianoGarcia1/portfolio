@@ -32,10 +32,11 @@ As etapas **01**, **01.1** e **02** foram **concluídas e aprovadas**. A Etapa *
 ## Atividades da Etapa 03
 
 - **03.1 — GitHub Actions e integração contínua.** Concluída e aprovada. A CI passou no [PR #2](https://github.com/LucianoGarcia1/portfolio/pull/2) e no push em `develop` após o squash merge (`b011f33`).
-- **03.2 — Dependabot e gestão de dependências.** Concluída e aprovada. A configuração foi integrada por squash pelo [PR #3](https://github.com/LucianoGarcia1/portfolio/pull/3) e a CI passou no PR e em `develop`. Os version updates aguardam a promoção a `main`.
-- **03.3 — Verificação de segredos e segurança do código.** Em revisão no [PR #4](https://github.com/LucianoGarcia1/portfolio/pull/4). O job Gitleaks passou no GitHub. O CodeQL usa o Default setup.
-- **03.3.1 — Correção da cadeia do SVGO.** Em revisão local. A auditoria falhou na primeira execução do PR #4. A [correção temporária](SECURITY.md#exceção-temporária-do-svgo) aguarda nova execução da CI no GitHub.
-- **03.4 — Checks obrigatórios e validação das proteções.** Planejada. Confirmar o nome do check em execuções reais antes de alterar o ruleset.
+- **03.2 — Dependabot e gestão de dependências.** Concluída e aprovada. A configuração entrou em `develop` pelo [PR #3](https://github.com/LucianoGarcia1/portfolio/pull/3) e em `main` pelo [PR #5](https://github.com/LucianoGarcia1/portfolio/pull/5). O Dependabot está ativo para npm e GitHub Actions. Os primeiros PRs automáticos, [#6](https://github.com/LucianoGarcia1/portfolio/pull/6) e [#7](https://github.com/LucianoGarcia1/portfolio/pull/7), são de npm e foram abertos para `develop`.
+- **03.3 — Verificação de segredos e segurança do código.** O [PR #4](https://github.com/LucianoGarcia1/portfolio/pull/4) foi integrado em `develop` e a [CI #7](https://github.com/LucianoGarcia1/portfolio/actions/runs/51339729698) passou. O Gitleaks foi validado no Ubuntu 24.04. O [CodeQL](https://github.com/LucianoGarcia1/portfolio/actions/runs/51122659041) executou com sucesso com o Default setup.
+- **03.3.1 — Correção da cadeia do SVGO.** A [correção do domutils](SECURITY.md#exceção-temporária-do-svgo) foi integrada pelo PR #4, com auditoria aprovada em `develop`.
+- **03.4 — Checks obrigatórios e validação das proteções.** O [ruleset `portfolio-main-develop`](SECURITY.md#proteção-de-branches) está ativo. Exige os dois checks da CI e a atualização da branch do PR em relação à base antes do merge. O PR #5 foi integrado por squash em `main`, onde a [CI #9](https://github.com/LucianoGarcia1/portfolio/actions/runs/51357098507) passou.
+- **03.4.4 — Sincronização do histórico e documentação.** O merge local registrou a ancestralidade de `main` em `bugfix/sincronizacao-main` e preservou a árvore de `develop`. O encerramento da Etapa 03 depende da integração dessa sincronização em `develop` e da revisão das atualizações pendentes do Dependabot.
 
 ## Metas a medir
 
