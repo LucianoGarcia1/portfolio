@@ -2,7 +2,7 @@
 
 Portfólio profissional de Luciano Garcia, reunindo experiências em suporte de TI, sistemas, integrações, APIs e desenvolvimento web, além de estudos em automação de processos e inteligência artificial.
 
-A rota `/` exibe o nome e um aviso de desenvolvimento em português. A configuração do Dependabot (03.2) foi integrada pelo PR #3. A verificação de segredos na CI (03.3) está em revisão local. Consulte o [roteiro de entregas](docs/ROADMAP.md).
+A rota `/` exibe o nome e um aviso de desenvolvimento em português. A infraestrutura de CI e segurança chegou a `main` pelo [PR #5](https://github.com/LucianoGarcia1/portfolio/pull/5). O encerramento da Etapa 03 depende da integração da sincronização do histórico e da revisão das atualizações pendentes do Dependabot. Consulte o [roteiro de entregas](docs/ROADMAP.md).
 
 ## Como executar
 
@@ -62,7 +62,7 @@ Ainda não há script `test`. Playwright está previsto para fluxos de navegaç�
 
 ### Integração contínua
 
-O [workflow CI](.github/workflows/ci.yml) verifica PRs destinados a `develop` ou `main` e pushes nessas branches. O job `CI / Qualidade, build e auditoria` usa Ubuntu 24.04 e a versão do Node.js indicada em `.nvmrc`. A CI passou no [PR #2](https://github.com/LucianoGarcia1/portfolio/pull/2) e no push em `develop` após a integração. A configuração do check obrigatório está prevista para a Etapa 03.4.
+O [workflow CI](.github/workflows/ci.yml) verifica PRs destinados a `develop` ou `main` e pushes nessas branches. O job `CI / Qualidade, build e auditoria` usa Ubuntu 24.04 e a versão do Node.js indicada em `.nvmrc`. Os dois jobs passaram na [CI #7 em `develop`](https://github.com/LucianoGarcia1/portfolio/actions/runs/51339729698) após o PR #4 e na [CI #9 em `main`](https://github.com/LucianoGarcia1/portfolio/actions/runs/51357098507) após o PR #5. As duas branches exigem os [checks da CI](docs/SECURITY.md#proteção-de-branches) e que a branch do PR esteja atualizada antes do merge.
 
 Para reproduzir as etapas na raiz, use o Node.js de referência. A instalação recria `node_modules/`. No Windows PowerShell, substitua `npm` por `npm.cmd` se a política de execução bloquear `npm.ps1`.
 
@@ -76,7 +76,7 @@ npm audit --include=dev --audit-level=low
 
 Em caso de falha, abra a execução em **Actions → CI**, identifique a primeira etapa com erro e repita o comando no mesmo commit. Para erros de instalação, confira a versão do Node.js, a conexão com o registro e a consistência entre manifesto e lockfile. Para erros de formatação no Windows, confira LF com `git ls-files --eol`. Para alertas, siga a [política de auditoria](docs/SECURITY.md#integração-contínua).
 
-A Etapa 03.3 adiciona o job paralelo `CI / Verificação de segredos`, que examina os commits do evento com Gitleaks. Consulte o procedimento para investigar uma falha com segurança. [Verificação de segredos e segurança do código](docs/SECURITY.md#verificação-de-segredos-e-segurança-do-código)
+O job paralelo `CI / Verificação de segredos` examina os commits do evento com Gitleaks e foi validado no Ubuntu 24.04. Consulte o procedimento para investigar uma falha com segurança. [Verificação de segredos e segurança do código](docs/SECURITY.md#verificação-de-segredos-e-segurança-do-código)
 
 ### Fluxo Git
 
@@ -99,6 +99,7 @@ Use Conventional Commits com descrição em português e escopo opcional, como `
 
 - **Features e bugfixes curtos destinados a `develop`.** Use **Squash and merge** para consolidar o PR em um único commit. Ajuste a mensagem final ao padrão Conventional Commits em português.
 - **Releases e hotfixes destinados a `main`.** Use **Create a merge commit** no PR. Em seguida, integre `main` em `develop` por outro PR com merge commit. Assim, os commits da entrega e a ancestralidade entre as branches de longa duração ficam preservados.
+- **Reconciliação de histórico após a release do PR #5.** O squash merge deixou `main` e `develop` com o mesmo conteúdo e históricos divergentes. O merge local em `bugfix/sincronizacao-main` preservou a árvore de arquivos. A integração dessa branch em `develop` deve preservar o merge commit para concluir a reconciliação.
 
 ### Publicação futura
 

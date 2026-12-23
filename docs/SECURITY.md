@@ -15,10 +15,16 @@ O ruleset `portfolio-main-develop` está ativo no GitHub e protege `main` e `dev
 
 - Pull Request obrigatório para integrar mudanças, com zero aprovações exigidas.
 - Todas as conversas de revisão precisam estar resolvidas antes do merge.
+- A branch do PR precisa estar atualizada em relação à branch de destino antes do merge.
 - Force push e exclusão das branches bloqueados.
 - Nenhum bypass configurado.
 
-O [workflow CI](../.github/workflows/ci.yml) foi validado no [PR #2](https://github.com/LucianoGarcia1/portfolio/pull/2) e no push resultante em `develop`. A avaliação dos checks obrigatórios está prevista para a Etapa 03.4.
+O ruleset exige os dois checks abaixo em `main` e `develop`. Ambos estão associados ao GitHub Actions, com `integration_id` igual a `15368`.
+
+- `CI / Qualidade, build e auditoria`
+- `CI / Verificação de segredos`
+
+Os dois checks passaram na [CI #7 em `develop`](https://github.com/LucianoGarcia1/portfolio/actions/runs/51339729698) após o PR #4 e na [CI #9 em `main`](https://github.com/LucianoGarcia1/portfolio/actions/runs/51357098507) após o PR #5.
 
 ## Integração contínua
 
@@ -41,7 +47,7 @@ O proprietário confirmou a configuração de Private vulnerability reporting, D
 
 O job `CI / Verificação de segredos` roda em paralelo ao job de qualidade. Usa Ubuntu 24.04, histórico completo, acesso de leitura e checkout sem persistência de credenciais. No PR, examina `base..head` com os SHAs do evento, incluindo os commits do fork. No push, examina `before..after`. No primeiro push ou quando o commit anterior estiver indisponível, examina o histórico alcançável a partir do commit final. Um PR com base indisponível ou evento com commit final indisponível reprova. Um evento de exclusão não introduz commits.
 
-A CLI usa as regras embutidas e lê os objetos Git fora da árvore de trabalho. Arquivos de configuração ou supressão do PR e comentários de exceção não são usados. A CI conta os bytes da saída do scanner com o nível de log em erro e publica somente um resumo do resultado. Achados, diagnósticos de erro com retorno zero e falhas operacionais reprovam o job. A análise é limitada aos intervalos selecionados e aos padrões reconhecidos. Revise alterações ao próprio workflow como mudanças de segurança, pois um PR pode modificar a definição executada pelo evento `pull_request`. A configuração de checks obrigatórios pertence à Etapa 03.4.
+A CLI usa as regras embutidas e lê os objetos Git fora da árvore de trabalho. Arquivos de configuração ou supressão do PR e comentários de exceção não são usados. A CI conta os bytes da saída do scanner com o nível de log em erro e publica somente um resumo do resultado. Achados, diagnósticos de erro com retorno zero e falhas operacionais reprovam o job. A análise é limitada aos intervalos selecionados e aos padrões reconhecidos. Revise alterações ao próprio workflow como mudanças de segurança, pois um PR pode modificar a definição executada pelo evento `pull_request`.
 
 Para atualizar o Gitleaks, consulte a release oficial, as mudanças incompatíveis e os avisos de segurança. Compare o SHA-256 do arquivo Linux x64 com o manifesto oficial e atualize versão e checksum juntos. Repita os testes com repositório limpo, dado fictício e falha operacional antes de revisar a execução no GitHub. [Releases oficiais](https://github.com/gitleaks/gitleaks/releases)
 
@@ -61,7 +67,7 @@ Para atualizar o Gitleaks, consulte a release oficial, as mudanças incompatíve
 
 ### Dependabot
 
-A [configuração](../.github/dependabot.yml) foi integrada em `develop` pelo [PR #3](https://github.com/LucianoGarcia1/portfolio/pull/3). Os version updates aguardam a promoção da configuração à branch padrão `main`. Os três recursos têm finalidades distintas.
+A [configuração](../.github/dependabot.yml) entrou em `develop` pelo [PR #3](https://github.com/LucianoGarcia1/portfolio/pull/3) e em `main` pelo [PR #5](https://github.com/LucianoGarcia1/portfolio/pull/5). Os version updates estão ativos para npm e GitHub Actions. Os primeiros PRs automáticos de npm, [#6](https://github.com/LucianoGarcia1/portfolio/pull/6) e [#7](https://github.com/LucianoGarcia1/portfolio/pull/7), foram abertos para `develop` e aguardam revisão.
 
 | Recurso          | Finalidade                                                                                      |
 | ---------------- | ----------------------------------------------------------------------------------------------- |
@@ -73,7 +79,7 @@ As atualizações de versão de npm e GitHub Actions estão agendadas para segun
 
 No npm, agrupar minor e patch de Tailwind, ESLint e Prettier com seus respectivos plugins. O Astro tem PR próprio, pois seus plugins diretos no projeto integram as ferramentas de lint e formatação. Atualizações major ficam fora dos grupos. Revisar changelog, breaking changes, peer dependencies, compatibilidade com Node.js e o lockfile. Preservar versões exatas no manifesto e exigir revisão humana e CI aprovada antes do merge. Nas Actions, conferir o SHA completo, o comentário da release oficial e a compatibilidade com o runner. O Dependabot pode atualizar o SHA e o comentário de versão juntos.
 
-Promover a configuração de `develop` a `main` pelo fluxo de release. A partir daí, conferir no GitHub os registros de atualização dos dois ecossistemas e o destino dos primeiros PRs de versão. Para PRs de segurança integrados em `main`, levar a correção de volta a `develop` por PR conforme o fluxo de hotfix.
+Ao revisar atualizações automáticas, confira o ecossistema, a branch de destino e o resultado dos checks obrigatórios. Para PRs de segurança integrados em `main`, levar a correção de volta a `develop` por PR conforme o fluxo de hotfix.
 
 ### Exceção temporária do SVGO
 
