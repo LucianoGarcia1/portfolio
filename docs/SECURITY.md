@@ -28,6 +28,30 @@ O [workflow CI](../.github/workflows/ci.yml) foi validado no [PR #2](https://git
 - Um job de até 10 minutos compartilha uma instalação limpa entre as [etapas de validação](../README.md#integração-contínua). O cache automático do npm está desativado. Os scripts de instalação ficam desativados, mas os comandos de validação executam código do projeto. A primeira falha interrompe as etapas seguintes.
 - A auditoria inclui as ferramentas de desenvolvimento porque elas geram o site. Qualquer vulnerabilidade de severidade baixa ou superior reprova o job. Se o registro falhar, confirme a disponibilidade e repita a execução. Para um alerta, rastreie a dependência com `npm explain <pacote>`, avalie o aviso e proponha a correção separadamente.
 
+## Verificação de segredos e segurança do código
+
+O proprietário confirmou a configuração de Private vulnerability reporting, Dependency graph, Dependabot alerts, Malware alerts, Dependabot security updates, Secret Protection, Push protection e CodeQL com Default setup. A primeira execução do CodeQL em `main` para JavaScript/TypeScript terminou com sucesso. A execução bem-sucedida confirma que a análise rodou. A cobertura e os alertas devem ser avaliados separadamente. [Execução do CodeQL](https://github.com/LucianoGarcia1/portfolio/actions/runs/51122659041)
+
+- **Gitleaks** verifica padrões de segredos nas alterações dos commits do PR ou push. Arquivos `.astro` entram como texto quando há diffs textuais. A análise depende das regras e do conteúdo examinado.
+- **Secret Protection** reúne recursos do GitHub para detectar e acompanhar segredos. **Push protection** verifica padrões suportados no envio e pode bloquear o push antes da entrada no repositório.
+- **CodeQL** analisa código para localizar problemas de segurança nas linguagens suportadas. Verifique o que o extrator alcança em JavaScript e TypeScript. A execução em JavaScript/TypeScript não estabelece cobertura do frontmatter, dos scripts embutidos e dos templates em `.astro`. Revise essas áreas manualmente.
+- **Dependabot** acompanha versões e vulnerabilidades de dependências. **Private vulnerability reporting** permite receber relatos em privado.
+
+### Gitleaks na CI
+
+O job `CI / Verificação de segredos` roda em paralelo ao job de qualidade. Usa Ubuntu 24.04, histórico completo, acesso de leitura e checkout sem persistência de credenciais. No PR, examina `base..head` com os SHAs do evento, incluindo os commits do fork. No push, examina `before..after`. No primeiro push ou quando o commit anterior estiver indisponível, examina o histórico alcançável a partir do commit final. Um PR com base indisponível ou evento com commit final indisponível reprova. Um evento de exclusão não introduz commits.
+
+A CLI usa as regras embutidas e lê os objetos Git fora da árvore de trabalho. Arquivos de configuração ou supressão do PR e comentários de exceção não são usados. A CI conta os bytes da saída do scanner com o nível de log em erro e publica somente um resumo do resultado. Achados, diagnósticos de erro com retorno zero e falhas operacionais reprovam o job. A análise é limitada aos intervalos selecionados e aos padrões reconhecidos. Revise alterações ao próprio workflow como mudanças de segurança, pois um PR pode modificar a definição executada pelo evento `pull_request`. A configuração de checks obrigatórios pertence à Etapa 03.4.
+
+Para atualizar o Gitleaks, consulte a release oficial, as mudanças incompatíveis e os avisos de segurança. Compare o SHA-256 do arquivo Linux x64 com o manifesto oficial e atualize versão e checksum juntos. Repita os testes com repositório limpo, dado fictício e falha operacional antes de revisar a execução no GitHub. [Releases oficiais](https://github.com/gitleaks/gitleaks/releases)
+
+### Resposta a uma exposição
+
+1. Investigue em ambiente privado e identifique a credencial pelo serviço, escopo e commit. Evite copiar valores para comentários, tickets ou logs.
+2. Revogue ou desative a credencial exposta imediatamente e rotacione-a no provedor. Atualize os consumidores pelo mecanismo aprovado de segredos e verifique o funcionamento.
+3. Avalie o período de exposição, os acessos registrados e os sistemas afetados. Retire o valor do código e revise também logs, artefatos e cópias. Uma eventual limpeza do histórico exige coordenação e autorização próprias.
+4. Documente o incidente sem incluir o valor. Repita as verificações e encerre o alerta após confirmar a contenção.
+
 ## Dependências
 
 1. Conferir origem, manutenção, versão estável, requisitos do Node.js, dependências pares, changelog, scripts de instalação e avisos de segurança. Justificar novas dependências e obter aprovação antes de instalar pacotes de produção.
@@ -37,7 +61,7 @@ O [workflow CI](../.github/workflows/ci.yml) foi validado no [PR #2](https://git
 
 ### Dependabot
 
-A [configuração](../.github/dependabot.yml) está em revisão local. O GitHub precisa encontrá-la na branch padrão `main` para iniciar os version updates. Os três recursos têm finalidades distintas.
+A [configuração](../.github/dependabot.yml) foi integrada em `develop` pelo [PR #3](https://github.com/LucianoGarcia1/portfolio/pull/3). Os version updates aguardam a promoção da configuração à branch padrão `main`. Os três recursos têm finalidades distintas.
 
 | Recurso          | Finalidade                                                                                      |
 | ---------------- | ----------------------------------------------------------------------------------------------- |
@@ -49,7 +73,7 @@ As atualizações de versão de npm e GitHub Actions estão agendadas para segun
 
 No npm, agrupar minor e patch de Tailwind, ESLint e Prettier com seus respectivos plugins. O Astro tem PR próprio, pois seus plugins diretos no projeto integram as ferramentas de lint e formatação. Atualizações major ficam fora dos grupos. Revisar changelog, breaking changes, peer dependencies, compatibilidade com Node.js e o lockfile. Preservar versões exatas no manifesto e exigir revisão humana e CI aprovada antes do merge. Nas Actions, conferir o SHA completo, o comentário da release oficial e a compatibilidade com o runner. O Dependabot pode atualizar o SHA e o comentário de versão juntos.
 
-Após aprovação, integrar a configuração primeiro em `develop` por PR e promovê-la a `main` pelo fluxo de release. A partir daí, conferir no GitHub os registros de atualização dos dois ecossistemas e o destino dos primeiros PRs de versão. Avaliar separadamente as configurações de alerts e security updates. Para PRs de segurança integrados em `main`, levar a correção de volta a `develop` por PR conforme o fluxo de hotfix.
+Promover a configuração de `develop` a `main` pelo fluxo de release. A partir daí, conferir no GitHub os registros de atualização dos dois ecossistemas e o destino dos primeiros PRs de versão. Para PRs de segurança integrados em `main`, levar a correção de volta a `develop` por PR conforme o fluxo de hotfix.
 
 ### Exceção temporária do SVGO
 

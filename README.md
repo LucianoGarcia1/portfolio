@@ -2,7 +2,7 @@
 
 Portfólio profissional de Luciano Garcia, reunindo experiências em suporte de TI, sistemas, integrações, APIs e desenvolvimento web, além de estudos em automação de processos e inteligência artificial.
 
-A rota `/` exibe o nome e um aviso de desenvolvimento em português. A integração contínua (03.1) foi aprovada. A configuração do Dependabot (03.2) está em revisão local. Consulte o [roteiro de entregas](docs/ROADMAP.md).
+A rota `/` exibe o nome e um aviso de desenvolvimento em português. A configuração do Dependabot (03.2) foi integrada pelo PR #3. A verificação de segredos na CI (03.3) está em revisão local. Consulte o [roteiro de entregas](docs/ROADMAP.md).
 
 ## Como executar
 
@@ -75,6 +75,8 @@ npm audit --include=dev --audit-level=low
 ```
 
 Em caso de falha, abra a execução em **Actions → CI**, identifique a primeira etapa com erro e repita o comando no mesmo commit. Para erros de instalação, confira a versão do Node.js, a conexão com o registro e a consistência entre manifesto e lockfile. Para erros de formatação no Windows, confira LF com `git ls-files --eol`. Para alertas, siga a [política de auditoria](docs/SECURITY.md#integração-contínua).
+
+A Etapa 03.3 adiciona o job paralelo `CI / Verificação de segredos`, que examina os commits do evento com Gitleaks. Consulte o procedimento para investigar uma falha com segurança. [Verificação de segredos e segurança do código](docs/SECURITY.md#verificação-de-segredos-e-segurança-do-código)
 
 ### Fluxo Git
 
