@@ -2,11 +2,11 @@
 
 Portfólio profissional de Luciano Garcia, reunindo experiências em suporte de TI, sistemas, integrações, APIs e desenvolvimento web, além de estudos em automação de processos e inteligência artificial.
 
-A rota `/` exibe o nome e um aviso de desenvolvimento em português. A infraestrutura de CI e segurança chegou a `main` pelo [PR #5](https://github.com/LucianoGarcia1/portfolio/pull/5). O encerramento da Etapa 03 depende da integração da sincronização do histórico e da revisão das atualizações pendentes do Dependabot. Consulte o [roteiro de entregas](docs/ROADMAP.md).
+A rota `/` exibe o nome e um aviso de desenvolvimento em português. A infraestrutura de segurança e integração contínua da Etapa 03 está tecnicamente concluída. A próxima entrega planejada é o Design System (Etapa 04). [Roteiro de entregas](docs/ROADMAP.md)
 
 ## Como executar
 
-Use Node.js 24 LTS (mínimo 24.24.0) e npm. A versão de referência está em [`.nvmrc`](.nvmrc). A fundação foi verificada com npm 11.21.3. Nenhuma variável de ambiente, conta externa ou chave é necessária.
+Use Node.js 24 LTS (mínimo 24.24.0) e npm. A versão de referência está em [`.nvmrc`](.nvmrc). As verificações em `develop` usaram npm 11.21.3. Nenhuma variável de ambiente, conta externa ou chave é necessária.
 
 Na raiz, com o NVM carregado, instale a versão indicada caso ainda não esteja disponível.
 
@@ -35,7 +35,7 @@ Todas as ferramentas estão em `devDependencies` e devem estar disponíveis no a
 
 ## Arquitetura e estrutura
 
-O Astro 7 transforma a página em HTML no build. O plugin `@tailwindcss/vite` gera o CSS do Tailwind 4 a partir das classes usadas em `src/`. O JavaScript usa ES Modules e fica nas ferramentas e no build. A página atual funciona sem scripts no navegador.
+Em `develop`, o Astro 7.5.3 gera o HTML no build, e o plugin `@tailwindcss/vite` compila o CSS do Tailwind 4.3.5 a partir das classes usadas em `src/`. O JavaScript usa ES Modules e fica nas ferramentas e no build. A página atual funciona sem scripts no navegador.
 
 ```text
 src/pages/index.astro    Rota inicial, metadados e conteúdo provisório
@@ -62,7 +62,7 @@ Ainda não há script `test`. Playwright está previsto para fluxos de navegaç�
 
 ### Integração contínua
 
-O [workflow CI](.github/workflows/ci.yml) verifica PRs destinados a `develop` ou `main` e pushes nessas branches. O job `CI / Qualidade, build e auditoria` usa Ubuntu 24.04 e a versão do Node.js indicada em `.nvmrc`. Os dois jobs passaram na [CI #7 em `develop`](https://github.com/LucianoGarcia1/portfolio/actions/runs/51339729698) após o PR #4 e na [CI #9 em `main`](https://github.com/LucianoGarcia1/portfolio/actions/runs/51357098507) após o PR #5. As duas branches exigem os [checks da CI](docs/SECURITY.md#proteção-de-branches) e que a branch do PR esteja atualizada antes do merge.
+O [workflow CI](.github/workflows/ci.yml) verifica PRs destinados a `develop` ou `main` e pushes nessas branches. O job `CI / Qualidade, build e auditoria` usa Ubuntu 24.04 e a versão do Node.js indicada em `.nvmrc`. As duas branches exigem os [checks da CI](docs/SECURITY.md#proteção-de-branches) e que a branch do PR esteja atualizada antes do merge. Os resultados que fundamentam a conclusão técnica estão no [roteiro da Etapa 03](docs/ROADMAP.md#atividades-da-etapa-03).
 
 Para reproduzir as etapas na raiz, use o Node.js de referência. A instalação recria `node_modules/`. No Windows PowerShell, substitua `npm` por `npm.cmd` se a política de execução bloquear `npm.ps1`.
 
@@ -99,7 +99,7 @@ Use Conventional Commits com descrição em português e escopo opcional, como `
 
 - **Features e bugfixes curtos destinados a `develop`.** Use **Squash and merge** para consolidar o PR em um único commit. Ajuste a mensagem final ao padrão Conventional Commits em português.
 - **Releases e hotfixes destinados a `main`.** Use **Create a merge commit** no PR. Em seguida, integre `main` em `develop` por outro PR com merge commit. Assim, os commits da entrega e a ancestralidade entre as branches de longa duração ficam preservados.
-- **Reconciliação de histórico após a release do PR #5.** O squash merge deixou `main` e `develop` com o mesmo conteúdo e históricos divergentes. O merge local em `bugfix/sincronizacao-main` preservou a árvore de arquivos. A integração dessa branch em `develop` deve preservar o merge commit para concluir a reconciliação.
+- **Reconciliação de histórico após a release do PR #5.** O squash merge deixou `main` e `develop` com o mesmo conteúdo e históricos divergentes. O merge em `bugfix/sincronizacao-main` preservou a árvore de arquivos. O PR #8 integrou essa branch em `develop` com um merge commit e restabeleceu a ancestralidade de `main`. [PR #8](https://github.com/LucianoGarcia1/portfolio/pull/8)
 
 ### Publicação futura
 
