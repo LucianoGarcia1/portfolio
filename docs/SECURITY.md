@@ -67,7 +67,9 @@ Para atualizar o Gitleaks, consulte a release oficial, as mudanças incompatíve
 
 ### Dependabot
 
-A [configuração](../.github/dependabot.yml) entrou em `develop` pelo [PR #3](https://github.com/LucianoGarcia1/portfolio/pull/3) e em `main` pelo [PR #5](https://github.com/LucianoGarcia1/portfolio/pull/5). Os version updates estão ativos para npm e GitHub Actions. Os primeiros PRs automáticos de npm, [#6](https://github.com/LucianoGarcia1/portfolio/pull/6) e [#7](https://github.com/LucianoGarcia1/portfolio/pull/7), foram abertos para `develop` e aguardam revisão.
+A [configuração](../.github/dependabot.yml) entrou em `develop` pelo [PR #3](https://github.com/LucianoGarcia1/portfolio/pull/3) e em `main` pelo [PR #5](https://github.com/LucianoGarcia1/portfolio/pull/5). Os version updates estão ativos para npm e GitHub Actions.
+
+Em `develop`, o Dependabot atualizou o Prettier para 3.10.3 e o Astro para 7.5.3. A proposta intermediária para Astro 7.5.2 foi fechada sem merge. A branch padrão `main` usa Astro 7.5.1 e Prettier 3.10.2 na base da release do PR #5. [Resultados da Etapa 03](ROADMAP.md#atividades-da-etapa-03)
 
 | Recurso          | Finalidade                                                                                      |
 | ---------------- | ----------------------------------------------------------------------------------------------- |
@@ -91,9 +93,11 @@ O [manifesto](../package.json) restringe os [overrides do npm](https://docs.npmj
 
 O [css-select 7](https://github.com/fb55/css-select/releases/tag/v7.0.0) usa ESM, exige Node.js 20.19.0 ou posterior e remove exports obsoletos. O teste com o adaptador do SVGO confirmou `is`, `selectOne` e `selectAll`. A pseudoclasse `:enabled` passou a corresponder apenas a controles de formulário. Um `<rect>` deixou de corresponder nos testes. Revise esse seletor ao importar SVGs.
 
+A revisão do Astro 7.5.3 confirmou que o SVGO 4.1.0 e as versões efetivas de `css-select`, `css-what` e `domutils` foram preservados. A auditoria estrita passou e os testes diretos com SVGO cobriram seletores, estilos, entradas inválidas, `:enabled` e a otimização do ícone do projeto. Os overrides seguem necessários porque as faixas declaradas pelo SVGO ainda não incluem as versões corrigidas usadas no projeto. [PR #9](https://github.com/LucianoGarcia1/portfolio/pull/9)
+
 A cada atualização de Astro ou SVGO, confira `npm ls astro svgo css-select css-what domutils` e `npm explain domutils`. Reavalie cada override e remova-o quando a árvore oficial resolver versões corrigidas e compatíveis por conta própria. Regenere o lockfile pelo npm, faça uma instalação limpa e repita a auditoria estrita e os testes de seletores, estilos e otimização. Exercite o SVGO diretamente, pois o build copia o ícone em `public/`.
 
-O Astro 7.5.1 também fixa `get-tsconfig@5.0.0-beta.7` internamente. O lockfile inclui versões beta opcionais de `@emnapi/core` e `@emnapi/runtime` para WebAssembly. Não há versões de pré-lançamento nas dependências diretas. Acompanhar os pacotes de origem antes de substituir dependências internas.
+O Astro 7.5.3 continua fixando `get-tsconfig@5.0.0-beta.7` internamente. O lockfile inclui versões beta opcionais de `@emnapi/core` e `@emnapi/runtime` para WebAssembly. As dependências diretas usam versões estáveis. Acompanhar os pacotes de origem antes de substituir dependências internas.
 
 ## Revisão antes da publicação
 

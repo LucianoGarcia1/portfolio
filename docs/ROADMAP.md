@@ -1,6 +1,6 @@
 # Roteiro de entregas
 
-As etapas **01**, **01.1** e **02** foram **concluídas e aprovadas**. A Etapa **03** está em andamento. As etapas **04 a 18** estão planejadas. Cada entrega exige escopo autorizado, validação, revisão do diff e aceite antes da próxima.
+As etapas **01**, **01.1** e **02** foram **concluídas e aprovadas**. A Etapa **03** está tecnicamente concluída. A Etapa **04** (Design System) é a próxima entrega planejada, seguida das etapas **05 a 18**. Cada entrega exige escopo autorizado, validação, revisão do diff e aceite antes da próxima.
 
 | Etapa | Entrega                  | Critério de conclusão                                                                                                               |
 | ----- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
@@ -32,11 +32,12 @@ As etapas **01**, **01.1** e **02** foram **concluídas e aprovadas**. A Etapa *
 ## Atividades da Etapa 03
 
 - **03.1 — GitHub Actions e integração contínua.** Concluída e aprovada. A CI passou no [PR #2](https://github.com/LucianoGarcia1/portfolio/pull/2) e no push em `develop` após o squash merge (`b011f33`).
-- **03.2 — Dependabot e gestão de dependências.** Concluída e aprovada. A configuração entrou em `develop` pelo [PR #3](https://github.com/LucianoGarcia1/portfolio/pull/3) e em `main` pelo [PR #5](https://github.com/LucianoGarcia1/portfolio/pull/5). O Dependabot está ativo para npm e GitHub Actions. Os primeiros PRs automáticos, [#6](https://github.com/LucianoGarcia1/portfolio/pull/6) e [#7](https://github.com/LucianoGarcia1/portfolio/pull/7), são de npm e foram abertos para `develop`.
+- **03.2 — Dependabot e gestão de dependências.** Concluída e aprovada. As atualizações de versão de npm e GitHub Actions estão ativas. A configuração entrou em `develop` pelo PR #3 e em `main` pelo PR #5. [PR #3](https://github.com/LucianoGarcia1/portfolio/pull/3) · [PR #5](https://github.com/LucianoGarcia1/portfolio/pull/5)
 - **03.3 — Verificação de segredos e segurança do código.** O [PR #4](https://github.com/LucianoGarcia1/portfolio/pull/4) foi integrado em `develop` e a [CI #7](https://github.com/LucianoGarcia1/portfolio/actions/runs/51339729698) passou. O Gitleaks foi validado no Ubuntu 24.04. O [CodeQL](https://github.com/LucianoGarcia1/portfolio/actions/runs/51122659041) executou com sucesso com o Default setup.
 - **03.3.1 — Correção da cadeia do SVGO.** A [correção do domutils](SECURITY.md#exceção-temporária-do-svgo) foi integrada pelo PR #4, com auditoria aprovada em `develop`.
 - **03.4 — Checks obrigatórios e validação das proteções.** O [ruleset `portfolio-main-develop`](SECURITY.md#proteção-de-branches) está ativo. Exige os dois checks da CI e a atualização da branch do PR em relação à base antes do merge. O PR #5 foi integrado por squash em `main`, onde a [CI #9](https://github.com/LucianoGarcia1/portfolio/actions/runs/51357098507) passou.
-- **03.4.4 — Sincronização do histórico e documentação.** O merge local registrou a ancestralidade de `main` em `bugfix/sincronizacao-main` e preservou a árvore de `develop`. O encerramento da Etapa 03 depende da integração dessa sincronização em `develop` e da revisão das atualizações pendentes do Dependabot.
+- **03.4.4 — Reconciliação do histórico.** O PR #8 integrou `bugfix/sincronizacao-main` em `develop` com um merge commit e registrou a reconciliação na documentação. O commit da release em `main` voltou a fazer parte da ancestralidade de `develop`. [PR #8](https://github.com/LucianoGarcia1/portfolio/pull/8)
+- **03.5 — Encerramento técnico.** O PR #6 integrou Prettier 3.10.3 em `develop`. O PR #7 (Astro 7.5.2) foi fechado sem merge e substituído pelo PR #9, que integrou Astro 7.5.3 e revalidou a exceção do SVGO. Após o merge, os dois jobs da CI #18 passaram no commit `0b85be4` de `develop`. [PR #6](https://github.com/LucianoGarcia1/portfolio/pull/6) · [PR #7](https://github.com/LucianoGarcia1/portfolio/pull/7) · [PR #9](https://github.com/LucianoGarcia1/portfolio/pull/9) · [CI #18](https://github.com/LucianoGarcia1/portfolio/actions/runs/52532941300)
 
 ## Metas a medir
 
